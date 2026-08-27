@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { X, Upload } from "lucide-react";
+import { uploadImageToMedia } from "@/lib/media-upload";
 
 export type ProductImage = {
   id?: string;
@@ -46,13 +45,9 @@ export function ProductImagesEditor({
     try {
       const uploaded: ProductImage[] = [];
       for (const file of Array.from(files)) {
-        const ext = file.name.split(".").pop();
-        const path = `products/${crypto.randomUUID()}.${ext}`;
-        const { error } = await supabase.storage.from("admin-images").upload(path, file);
-        if (error) throw error;
-        const { data } = supabase.storage.from("admin-images").getPublicUrl(path);
+        const url = await uploadImageToMedia(file);
         uploaded.push({
-          url: data.publicUrl,
+          url,
           role: items.length + uploaded.length === 0 ? "main" : "other",
           sort_order: items.length + uploaded.length,
         });

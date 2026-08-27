@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Upload, X } from "lucide-react";
+import { uploadImageToMedia } from "@/lib/media-upload";
 
 export function ImageUpload({
   value,
@@ -17,12 +16,8 @@ export function ImageUpload({
   const handleFile = async (file: File) => {
     setUploading(true);
     try {
-      const ext = file.name.split(".").pop();
-      const path = `${crypto.randomUUID()}.${ext}`;
-      const { error } = await supabase.storage.from("admin-images").upload(path, file);
-      if (error) throw error;
-      const { data } = supabase.storage.from("admin-images").getPublicUrl(path);
-      onChange(data.publicUrl);
+      const url = await uploadImageToMedia(file);
+      onChange(url);
       toast.success("Изображение загружено");
     } catch (e: any) {
       toast.error(e.message || "Ошибка загрузки");

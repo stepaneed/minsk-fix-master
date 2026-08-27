@@ -26,6 +26,7 @@ import { Route as AdminErrorCodesRouteImport } from './routes/admin.error-codes'
 import { Route as AdminExtraServicesRouteImport } from './routes/admin.extra-services'
 import { Route as AdminFaqRouteImport } from './routes/admin.faq'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminPricesRouteImport } from './routes/admin.prices'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
@@ -43,6 +44,7 @@ import { Route as SiteBrandSlugIndexRouteImport } from './routes/_site.brand.$sl
 import { Route as SiteBrandSlugApplianceRouteImport } from './routes/_site.brand.$slug.$appliance'
 import { Route as SiteExtraKindIndexRouteImport } from './routes/_site.extra.$kind.index'
 import { Route as SiteExtraKindProductRouteImport } from './routes/_site.extra.$kind.$product'
+import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media/$id'
 import { Route as SiteApplianceSlugBrandIndexRouteImport } from './routes/_site.appliance.$slug.$brand.index'
 import { Route as SiteApplianceSlugBrandErrorRouteImport } from './routes/_site.appliance.$slug.$brand.error'
 import { Route as SiteBrandSlugApplianceIndexRouteImport } from './routes/_site.brand.$slug.$appliance.index'
@@ -132,6 +134,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -217,6 +224,11 @@ const SiteExtraKindProductRoute = SiteExtraKindProductRouteImport.update({
   path: '/$product',
   getParentRoute: () => SiteExtraKindRoute,
 } as any)
+const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
+  id: '/api/public/media/$id',
+  path: '/api/public/media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteApplianceSlugBrandIndexRoute =
   SiteApplianceSlugBrandIndexRouteImport.update({
     id: '/',
@@ -258,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -273,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/appliance/$slug/$brand': typeof SiteApplianceSlugBrandRouteWithChildren
   '/brand/$slug/$appliance': typeof SiteBrandSlugApplianceRouteWithChildren
   '/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/appliance/$slug/': typeof SiteApplianceSlugIndexRoute
   '/brand/$slug/': typeof SiteBrandSlugIndexRoute
   '/extra/$kind/': typeof SiteExtraKindIndexRoute
@@ -295,6 +309,7 @@ export interface FileRoutesByTo {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -306,6 +321,7 @@ export interface FileRoutesByTo {
   '/faq/error-codes': typeof SiteFaqErrorCodesRoute
   '/faq': typeof SiteFaqIndexRoute
   '/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/appliance/$slug': typeof SiteApplianceSlugIndexRoute
   '/brand/$slug': typeof SiteBrandSlugIndexRoute
   '/extra/$kind': typeof SiteExtraKindIndexRoute
@@ -331,6 +347,7 @@ export interface FileRoutesById {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -347,6 +364,7 @@ export interface FileRoutesById {
   '/_site/appliance/$slug/$brand': typeof SiteApplianceSlugBrandRouteWithChildren
   '/_site/brand/$slug/$appliance': typeof SiteBrandSlugApplianceRouteWithChildren
   '/_site/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/_site/appliance/$slug/': typeof SiteApplianceSlugIndexRoute
   '/_site/brand/$slug/': typeof SiteBrandSlugIndexRoute
   '/_site/extra/$kind/': typeof SiteExtraKindIndexRoute
@@ -373,6 +391,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -388,6 +407,7 @@ export interface FileRouteTypes {
     | '/appliance/$slug/$brand'
     | '/brand/$slug/$appliance'
     | '/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/appliance/$slug/'
     | '/brand/$slug/'
     | '/extra/$kind/'
@@ -410,6 +430,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -421,6 +442,7 @@ export interface FileRouteTypes {
     | '/faq/error-codes'
     | '/faq'
     | '/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/appliance/$slug'
     | '/brand/$slug'
     | '/extra/$kind'
@@ -445,6 +467,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -461,6 +484,7 @@ export interface FileRouteTypes {
     | '/_site/appliance/$slug/$brand'
     | '/_site/brand/$slug/$appliance'
     | '/_site/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/_site/appliance/$slug/'
     | '/_site/brand/$slug/'
     | '/_site/extra/$kind/'
@@ -474,6 +498,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -597,6 +622,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/orders': {
       id: '/admin/orders'
       path: '/orders'
@@ -715,6 +747,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/extra/$kind/$product'
       preLoaderRoute: typeof SiteExtraKindProductRouteImport
       parentRoute: typeof SiteExtraKindRoute
+    }
+    '/api/public/media/$id': {
+      id: '/api/public/media/$id'
+      path: '/api/public/media/$id'
+      fullPath: '/api/public/media/$id'
+      preLoaderRoute: typeof ApiPublicMediaIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_site/appliance/$slug/$brand/': {
       id: '/_site/appliance/$slug/$brand/'
@@ -858,6 +897,7 @@ interface AdminRouteChildren {
   AdminExtraServicesRoute: typeof AdminExtraServicesRoute
   AdminFaqRoute: typeof AdminFaqRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminMediaRoute: typeof AdminMediaRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminPricesRoute: typeof AdminPricesRoute
   AdminProductsRoute: typeof AdminProductsRoute
@@ -875,6 +915,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminExtraServicesRoute: AdminExtraServicesRoute,
   AdminFaqRoute: AdminFaqRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminMediaRoute: AdminMediaRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminPricesRoute: AdminPricesRoute,
   AdminProductsRoute: AdminProductsRoute,
@@ -890,6 +931,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiPublicMediaIdRoute: ApiPublicMediaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

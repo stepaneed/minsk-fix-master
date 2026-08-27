@@ -46,13 +46,9 @@ export function ProductImagesEditor({
     try {
       const uploaded: ProductImage[] = [];
       for (const file of Array.from(files)) {
-        const ext = file.name.split(".").pop();
-        const path = `products/${crypto.randomUUID()}.${ext}`;
-        const { error } = await supabase.storage.from("admin-images").upload(path, file);
-        if (error) throw error;
-        const { data } = supabase.storage.from("admin-images").getPublicUrl(path);
+        const url = await uploadImageToMedia(file);
         uploaded.push({
-          url: data.publicUrl,
+          url,
           role: items.length + uploaded.length === 0 ? "main" : "other",
           sort_order: items.length + uploaded.length,
         });

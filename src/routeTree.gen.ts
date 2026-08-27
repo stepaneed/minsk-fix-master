@@ -43,6 +43,7 @@ import { Route as SiteBrandSlugIndexRouteImport } from './routes/_site.brand.$sl
 import { Route as SiteBrandSlugApplianceRouteImport } from './routes/_site.brand.$slug.$appliance'
 import { Route as SiteExtraKindIndexRouteImport } from './routes/_site.extra.$kind.index'
 import { Route as SiteExtraKindProductRouteImport } from './routes/_site.extra.$kind.$product'
+import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media/$id'
 import { Route as SiteApplianceSlugBrandIndexRouteImport } from './routes/_site.appliance.$slug.$brand.index'
 import { Route as SiteApplianceSlugBrandErrorRouteImport } from './routes/_site.appliance.$slug.$brand.error'
 import { Route as SiteBrandSlugApplianceIndexRouteImport } from './routes/_site.brand.$slug.$appliance.index'
@@ -217,6 +218,11 @@ const SiteExtraKindProductRoute = SiteExtraKindProductRouteImport.update({
   path: '/$product',
   getParentRoute: () => SiteExtraKindRoute,
 } as any)
+const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
+  id: '/api/public/media/$id',
+  path: '/api/public/media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteApplianceSlugBrandIndexRoute =
   SiteApplianceSlugBrandIndexRouteImport.update({
     id: '/',
@@ -273,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/appliance/$slug/$brand': typeof SiteApplianceSlugBrandRouteWithChildren
   '/brand/$slug/$appliance': typeof SiteBrandSlugApplianceRouteWithChildren
   '/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/appliance/$slug/': typeof SiteApplianceSlugIndexRoute
   '/brand/$slug/': typeof SiteBrandSlugIndexRoute
   '/extra/$kind/': typeof SiteExtraKindIndexRoute
@@ -306,6 +313,7 @@ export interface FileRoutesByTo {
   '/faq/error-codes': typeof SiteFaqErrorCodesRoute
   '/faq': typeof SiteFaqIndexRoute
   '/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/appliance/$slug': typeof SiteApplianceSlugIndexRoute
   '/brand/$slug': typeof SiteBrandSlugIndexRoute
   '/extra/$kind': typeof SiteExtraKindIndexRoute
@@ -347,6 +355,7 @@ export interface FileRoutesById {
   '/_site/appliance/$slug/$brand': typeof SiteApplianceSlugBrandRouteWithChildren
   '/_site/brand/$slug/$appliance': typeof SiteBrandSlugApplianceRouteWithChildren
   '/_site/extra/$kind/$product': typeof SiteExtraKindProductRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/_site/appliance/$slug/': typeof SiteApplianceSlugIndexRoute
   '/_site/brand/$slug/': typeof SiteBrandSlugIndexRoute
   '/_site/extra/$kind/': typeof SiteExtraKindIndexRoute
@@ -388,6 +397,7 @@ export interface FileRouteTypes {
     | '/appliance/$slug/$brand'
     | '/brand/$slug/$appliance'
     | '/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/appliance/$slug/'
     | '/brand/$slug/'
     | '/extra/$kind/'
@@ -421,6 +431,7 @@ export interface FileRouteTypes {
     | '/faq/error-codes'
     | '/faq'
     | '/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/appliance/$slug'
     | '/brand/$slug'
     | '/extra/$kind'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/_site/appliance/$slug/$brand'
     | '/_site/brand/$slug/$appliance'
     | '/_site/extra/$kind/$product'
+    | '/api/public/media/$id'
     | '/_site/appliance/$slug/'
     | '/_site/brand/$slug/'
     | '/_site/extra/$kind/'
@@ -474,6 +486,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -716,6 +729,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteExtraKindProductRouteImport
       parentRoute: typeof SiteExtraKindRoute
     }
+    '/api/public/media/$id': {
+      id: '/api/public/media/$id'
+      path: '/api/public/media/$id'
+      fullPath: '/api/public/media/$id'
+      preLoaderRoute: typeof ApiPublicMediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/appliance/$slug/$brand/': {
       id: '/_site/appliance/$slug/$brand/'
       path: '/'
@@ -890,6 +910,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiPublicMediaIdRoute: ApiPublicMediaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

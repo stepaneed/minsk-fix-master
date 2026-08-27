@@ -112,7 +112,7 @@ function ProductsCatalog({ serviceId, kind }: { serviceId: string; kind: string 
                   <Link
                     key={p.id}
                     to="/extra/$kind/$product"
-                    params={{ kind, product: p.slug }}
+                    params={{ kind: kind as "refurbished" | "parts", product: p.slug }}
                     className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
                   >
                     <div className="relative aspect-square w-full overflow-hidden bg-secondary">

@@ -37,7 +37,7 @@ export const Route = createFileRoute("/api/public/media/$id")({
         if (error || !data) return new Response("Not found", { status: 404 });
 
         const bytes = base64ToBytes(data.data);
-        return new Response(bytes, {
+        return new Response(bytes.slice().buffer, {
           headers: {
             "Content-Type": data.content_type || "application/octet-stream",
             "Content-Length": String(bytes.length),

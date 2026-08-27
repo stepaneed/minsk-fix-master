@@ -36,6 +36,7 @@ const NAV = [
   { to: "/admin/faq", label: "FAQ", icon: HelpCircle },
   { to: "/admin/error-codes", label: "Коды ошибок", icon: AlertTriangle },
   { to: "/admin/articles", label: "Статьи", icon: Newspaper },
+  { to: "/admin/media", label: "Медиа", icon: Images },
   { to: "/admin/settings", label: "Настройки", icon: Settings },
 ];
 

@@ -26,6 +26,7 @@ import { Route as AdminErrorCodesRouteImport } from './routes/admin.error-codes'
 import { Route as AdminExtraServicesRouteImport } from './routes/admin.extra-services'
 import { Route as AdminFaqRouteImport } from './routes/admin.faq'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminPricesRouteImport } from './routes/admin.prices'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
@@ -131,6 +132,11 @@ const AdminFaqRoute = AdminFaqRouteImport.update({
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -339,6 +347,7 @@ export interface FileRoutesById {
   '/admin/extra-services': typeof AdminExtraServicesRoute
   '/admin/faq': typeof AdminFaqRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/products': typeof AdminProductsRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -420,6 +430,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/admin/extra-services'
     | '/admin/faq'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/orders'
     | '/admin/prices'
     | '/admin/products'
@@ -608,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/orders': {
@@ -878,6 +897,7 @@ interface AdminRouteChildren {
   AdminExtraServicesRoute: typeof AdminExtraServicesRoute
   AdminFaqRoute: typeof AdminFaqRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminMediaRoute: typeof AdminMediaRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminPricesRoute: typeof AdminPricesRoute
   AdminProductsRoute: typeof AdminProductsRoute
@@ -895,6 +915,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminExtraServicesRoute: AdminExtraServicesRoute,
   AdminFaqRoute: AdminFaqRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminMediaRoute: AdminMediaRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminPricesRoute: AdminPricesRoute,
   AdminProductsRoute: AdminProductsRoute,

@@ -18,6 +18,7 @@ import {
   PackageOpen,
   Boxes,
   AlertTriangle,
+  Images,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";

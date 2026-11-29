@@ -31,6 +31,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-promo-blue: var(--promo-blue);
+  --color-promo-paper: var(--promo-paper);
+  --color-promo-ink: var(--promo-ink);
 }
 
 :root {
@@ -57,7 +60,46 @@
   --border: oklch(0.92 0.003 270);
   --input: oklch(0.92 0.003 270);
   --ring: oklch(0.58 0.20 256);
+  --promo-blue: #0A74F0;
+  --promo-ink: #0F172A;
+  --promo-copy: #475569;
+  --promo-paper: #FFFFFF;
+  --promo-badge: #52647A;
+  --promo-soft: #EAF4FD;
+  --promo-overlay: linear-gradient(90deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.75) 38%, rgba(255,255,255,0.12) 72%, transparent 100%);
+  --promo-all-overlay: linear-gradient(90deg, rgba(0,62,145,0.7), rgba(0,62,145,0.16) 65%, transparent);
+  --promo-shadow: 0 6px 24px rgba(15,23,42,0.07);
+  --promo-hover-shadow: 0 16px 32px rgba(15,23,42,0.14);
 }
+
+.promo-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 32px; }
+.promo-card { position: relative; isolation: isolate; aspect-ratio: 8 / 7; min-height: 380px; border-radius: 24px; overflow: hidden; background: var(--promo-soft); color: var(--promo-ink); box-shadow: var(--promo-shadow); transition: transform 300ms, box-shadow 300ms; }
+.promo-card:hover { transform: translateY(-4px); box-shadow: var(--promo-hover-shadow); }
+.promo-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; transition: transform 300ms; z-index: -2; }
+.promo-card:hover .promo-image { transform: scale(1.03); }
+.promo-veil { position: absolute; inset: 0; z-index: -1; background: var(--promo-overlay); }
+.promo-content { padding: 26px 24px; }
+.promo-label { display: block; color: var(--promo-badge); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+.promo-value { font-size: 56px; font-weight: 700; line-height: 1.1; margin-top: 10px; color: var(--promo-blue); }
+.promo-value-long { font-size: 36px; max-width: 85%; }
+.promo-title { font-size: 22px; font-weight: 600; line-height: 1.18; max-width: 65%; margin-top: 10px; overflow-wrap: break-word; }
+.promo-description { font-size: 14px; line-height: 1.35; color: var(--promo-copy); max-width: 60%; margin-top: 10px; }
+.promo-note { position: absolute; bottom: 22px; left: 24px; width: 60%; font-size: 12px; line-height: 1.35; color: var(--promo-copy); }
+.promo-time { position: absolute; right: 16px; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--promo-paper) 85%, transparent); backdrop-filter: blur(12px); color: var(--promo-ink); font-size: 12px; line-height: 1.4; }
+.promo-time-note { display: block; font-size: 11px; color: var(--promo-copy); }
+.promo-card-all { color: var(--promo-paper); background: var(--promo-blue); }
+.promo-card-all .promo-veil { background: var(--promo-all-overlay); }
+.promo-card-all .promo-content { padding-top: 64px; }
+.promo-card-all .promo-title { font-size: 32px; max-width: 75%; line-height: 1.12; margin-top: 0; }
+.promo-all-button { position: relative; z-index: 2; margin-top: 24px; border-radius: 999px; background: var(--promo-paper); color: var(--promo-blue); height: 42px; padding-inline: 18px; }
+.promo-all-button:hover { background: var(--promo-soft); }
+.promo-all-button:focus-visible, .promo-card-link:focus-visible { outline: 3px solid var(--promo-blue); outline-offset: 4px; }
+.promo-card-link { position: absolute; inset: 0; border-radius: inherit; }
+.promo-card:focus-within { outline: 3px solid var(--promo-blue); outline-offset: 4px; }
+@media (min-width: 640px) { .promo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (min-width: 1024px) { .promo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 380px) { .promo-card { aspect-ratio: 8 / 8; min-height: 420px; } .promo-content { padding: 22px 20px; } .promo-value { font-size: 54px; } .promo-value-long { font-size: 36px; } .promo-title { font-size: 22px; } .promo-note { left: 20px; bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { .promo-card, .promo-image { transition: none; } .promo-card:hover, .promo-card:hover .promo-image { transform: none; } }
 
 @layer base {
   * { border-color: var(--color-border); }

@@ -1,0 +1,2 @@
+# Architecture
+- Promo presentation uses a single typed catalog and shared card/grid; existing database records remain authoritative for admin-editable content, images, activation, ordering and featured state so all three views stay synchronized.

@@ -1,16 +1,18 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { buildOverlayGradient } from '@/lib/image-editor/types';
 import { SEREBRYANKA_ID, type Promo } from '@/lib/promos';
 import { cn } from '@/lib/utils';
 
 export function PromoCard({ promo, eager = false }: { promo: Promo; eager?: boolean }) {
   const isAll = promo.id === 'all-promos';
   const isTimed = promo.id === SEREBRYANKA_ID;
+  const customOverlay = !isAll ? buildOverlayGradient(promo.overlay) : undefined;
   return (
     <article className={cn('promo-card group', isAll && 'promo-card-all', isTimed && 'promo-card-timed')}>
-      {promo.image && <img src={promo.image} alt={`Фон предложения «${promo.title}»`} loading={eager ? 'eager' : 'lazy'} className="promo-image" />}
-      <div className="promo-veil" />
+      {promo.image && <img src={promo.image} alt={promo.alt || `Фон предложения «${promo.title}»`} loading={eager ? 'eager' : 'lazy'} className="promo-image" />}
+      <div className="promo-veil" style={customOverlay ? { background: customOverlay } : undefined} />
       <div className="promo-content">
         {!isAll && <span className="promo-label">{promo.kind === 'discount' ? 'СКИДКА' : 'АКЦИЯ'}</span>}
         {promo.value && <div className={cn('promo-value', promo.value.length > 5 && 'promo-value-long')}>{promo.value}</div>}

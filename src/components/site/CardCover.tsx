@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { buildOverlayGradient, type OverlayParams } from "@/lib/image-editor/types";
 
 type Props = {
   src?: string | null;
@@ -11,6 +12,8 @@ type Props = {
   badge?: ReactNode;
   /** Veil opacity on top of the image, 0..1. Uses card background color. */
   overlayOpacity?: number;
+  /** Non-destructive CSS gradient overlay saved from ImageEditor. */
+  overlayParams?: OverlayParams | null;
 };
 
 /**
@@ -25,7 +28,9 @@ export function CardCover({
   toClass = "to-card",
   badge,
   overlayOpacity = 0,
+  overlayParams,
 }: Props) {
+  const customOverlay = buildOverlayGradient(overlayParams);
   return (
     <div className={`relative w-full overflow-hidden bg-secondary ${aspect}`}>
       {src ? (
@@ -43,6 +48,9 @@ export function CardCover({
           className="pointer-events-none absolute inset-0 bg-background"
           style={{ opacity: overlayOpacity }}
         />
+      )}
+      {src && customOverlay && (
+        <div className="pointer-events-none absolute inset-0" style={{ background: customOverlay }} />
       )}
       {badge && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-start p-5">

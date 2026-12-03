@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Reveal } from "./Reveal";
 import { CardCover } from "./CardCover";
+import { extractOverlayFromEditParams } from "@/lib/image-editor/types";
 import { Calculator, PackageOpen, Wrench } from "lucide-react";
 
 const KIND_ICON: Record<string, any> = {
@@ -18,7 +19,7 @@ export function ExtraServicesGrid() {
     queryFn: async () => {
       const { data } = await supabase
         .from("extra_services")
-        .select("id,kind,slug,title,description,cover_url,icon_url")
+        .select("id,kind,slug,title,description,cover_url,icon_url,edit_params,alt")
         .eq("is_active", true)
         .order("sort_order");
       return data ?? [];
@@ -50,8 +51,9 @@ export function ExtraServicesGrid() {
                   >
                     <CardCover
                       src={s.cover_url}
-                      alt={s.title}
+                      alt={s.alt || s.title}
                       toClass="to-card"
+                      overlayParams={extractOverlayFromEditParams(s.edit_params)}
                       fallback={<Icon className="h-16 w-16 text-muted-foreground/40" />}
                     />
                     <div className="relative z-10 -mt-6 flex flex-1 flex-col p-5">

@@ -16,34 +16,44 @@ export type Database = {
     Tables: {
       articles: {
         Row: {
+          alt: string | null
           body: string | null
           created_at: string
+          edit_params: Json | null
           excerpt: string | null
           id: string
           image_url: string | null
           is_active: boolean
+          original_url: string | null
           published_at: string | null
           slug: string
           title: string
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           body?: string | null
           created_at?: string
+          edit_params?: Json | null
           excerpt?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
+          original_url?: string | null
           published_at?: string | null
           slug: string
           title: string
         }
         Update: {
+          alt?: string | null
           body?: string | null
           created_at?: string
+          edit_params?: Json | null
           excerpt?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
+          original_url?: string | null
           published_at?: string | null
           slug?: string
           title?: string
@@ -52,34 +62,44 @@ export type Database = {
       }
       brands: {
         Row: {
+          alt: string | null
           created_at: string
+          edit_params: Json | null
           id: string
           is_active: boolean
           logo_fit: string | null
           logo_scale: number
           logo_url: string | null
+          original_url: string | null
           slug: string
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           created_at?: string
+          edit_params?: Json | null
           id?: string
           is_active?: boolean
           logo_fit?: string | null
           logo_scale?: number
           logo_url?: string | null
+          original_url?: string | null
           slug: string
           sort_order?: number
           title: string
         }
         Update: {
+          alt?: string | null
           created_at?: string
+          edit_params?: Json | null
           id?: string
           is_active?: boolean
           logo_fit?: string | null
           logo_scale?: number
           logo_url?: string | null
+          original_url?: string | null
           slug?: string
           sort_order?: number
           title?: string
@@ -88,41 +108,51 @@ export type Database = {
       }
       discounts: {
         Row: {
+          alt: string | null
           benefit: string | null
           conditions: string | null
           created_at: string
           description: string | null
+          edit_params: Json | null
           expires_at: string | null
           id: string
           image_url: string | null
           is_active: boolean
           is_featured: boolean
+          original_url: string | null
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           benefit?: string | null
           conditions?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
           expires_at?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          original_url?: string | null
           sort_order?: number
           title: string
         }
         Update: {
+          alt?: string | null
           benefit?: string | null
           conditions?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
           expires_at?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          original_url?: string | null
           sort_order?: number
           title?: string
         }
@@ -142,6 +172,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           cause?: string | null
@@ -187,42 +218,61 @@ export type Database = {
       }
       extra_services: {
         Row: {
+          alt: string | null
           cover_url: string | null
           created_at: string
           description: string | null
+          edit_params: Json | null
+          icon_alt: string | null
+          icon_edit_params: Json | null
+          icon_original_url: string | null
           icon_url: string | null
           id: string
           is_active: boolean
           kind: string
-          settings: Json
+          original_url: string | null
+          settings: NonNullable<Json>
           slug: string
           sort_order: number
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           cover_url?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
+          icon_alt?: string | null
+          icon_edit_params?: Json | null
+          icon_original_url?: string | null
           icon_url?: string | null
           id?: string
           is_active?: boolean
           kind: string
-          settings?: Json
+          original_url?: string | null
+          settings?: NonNullable<Json>
           slug: string
           sort_order?: number
           title: string
           updated_at?: string
         }
         Update: {
+          alt?: string | null
           cover_url?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
+          icon_alt?: string | null
+          icon_edit_params?: Json | null
+          icon_original_url?: string | null
           icon_url?: string | null
           id?: string
           is_active?: boolean
           kind?: string
-          settings?: Json
+          original_url?: string | null
+          settings?: NonNullable<Json>
           slug?: string
           sort_order?: number
           title?: string
@@ -240,6 +290,7 @@ export type Database = {
           question: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category?: string | null
@@ -270,6 +321,7 @@ export type Database = {
           size: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_type?: string
           created_at?: string
@@ -306,6 +358,7 @@ export type Database = {
           time: string | null
           type_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -373,6 +426,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -416,6 +470,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -444,7 +499,7 @@ export type Database = {
       }
       products: {
         Row: {
-          attributes: Json
+          attributes: NonNullable<Json>
           created_at: string
           description: string | null
           id: string
@@ -458,8 +513,9 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -474,7 +530,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -500,41 +556,51 @@ export type Database = {
       }
       promotions: {
         Row: {
+          alt: string | null
           benefit: string | null
           conditions: string | null
           created_at: string
           description: string | null
+          edit_params: Json | null
           expires_at: string | null
           id: string
           image_url: string | null
           is_active: boolean
           is_featured: boolean
+          original_url: string | null
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           benefit?: string | null
           conditions?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
           expires_at?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          original_url?: string | null
           sort_order?: number
           title: string
         }
         Update: {
+          alt?: string | null
           benefit?: string | null
           conditions?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
           expires_at?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          original_url?: string | null
           sort_order?: number
           title?: string
         }
@@ -546,6 +612,7 @@ export type Database = {
           id: string
           key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -560,39 +627,58 @@ export type Database = {
       }
       service_types: {
         Row: {
+          alt: string | null
           category: string
           cover_url: string | null
           created_at: string
           description: string | null
+          edit_params: Json | null
+          icon_alt: string | null
+          icon_edit_params: Json | null
+          icon_original_url: string | null
           icon_url: string | null
           id: string
           is_active: boolean
+          original_url: string | null
           slug: string
           sort_order: number
           title: string
           title_genitive: string | null
         }
+        ComputedFields: never
         Insert: {
+          alt?: string | null
           category?: string
           cover_url?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
+          icon_alt?: string | null
+          icon_edit_params?: Json | null
+          icon_original_url?: string | null
           icon_url?: string | null
           id?: string
           is_active?: boolean
+          original_url?: string | null
           slug: string
           sort_order?: number
           title: string
           title_genitive?: string | null
         }
         Update: {
+          alt?: string | null
           category?: string
           cover_url?: string | null
           created_at?: string
           description?: string | null
+          edit_params?: Json | null
+          icon_alt?: string | null
+          icon_edit_params?: Json | null
+          icon_original_url?: string | null
           icon_url?: string | null
           id?: string
           is_active?: boolean
+          original_url?: string | null
           slug?: string
           sort_order?: number
           title?: string
@@ -606,6 +692,7 @@ export type Database = {
           updated_at: string
           value: Json | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -625,6 +712,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

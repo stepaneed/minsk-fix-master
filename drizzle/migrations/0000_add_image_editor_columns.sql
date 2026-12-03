@@ -1,0 +1,35 @@
+ALTER TABLE public.service_types
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT,
+  ADD COLUMN IF NOT EXISTS icon_original_url TEXT,
+  ADD COLUMN IF NOT EXISTS icon_edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS icon_alt TEXT;
+
+ALTER TABLE public.extra_services
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT,
+  ADD COLUMN IF NOT EXISTS icon_original_url TEXT,
+  ADD COLUMN IF NOT EXISTS icon_edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS icon_alt TEXT;
+
+ALTER TABLE public.discounts
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT;
+
+ALTER TABLE public.promotions
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT;
+
+ALTER TABLE public.brands
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT;
+
+ALTER TABLE public.articles
+  ADD COLUMN IF NOT EXISTS original_url TEXT,
+  ADD COLUMN IF NOT EXISTS edit_params JSONB,
+  ADD COLUMN IF NOT EXISTS alt TEXT;

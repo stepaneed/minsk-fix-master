@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Reveal } from "./Reveal";
 import { CardCover } from "./CardCover";
+import { extractOverlayFromEditParams } from "@/lib/image-editor/types";
 
 export function ServicesGrid() {
   const { data: items = [], isLoading } = useQuery({
@@ -11,7 +12,7 @@ export function ServicesGrid() {
     queryFn: async () => {
       const { data } = await supabase
         .from("service_types")
-        .select("id,slug,title,description,cover_url")
+        .select("id,slug,title,description,cover_url,edit_params,alt")
         .eq("is_active", true)
         .order("sort_order");
       return data ?? [];
@@ -39,7 +40,12 @@ export function ServicesGrid() {
                   params={{ slug: s.slug }}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
                 >
-                  <CardCover src={s.cover_url} alt={s.title} toClass="to-card" />
+                  <CardCover
+                    src={s.cover_url}
+                    alt={s.alt || s.title}
+                    toClass="to-card"
+                    overlayParams={extractOverlayFromEditParams(s.edit_params)}
+                  />
                   <div className="relative z-10 -mt-6 flex flex-1 flex-col p-5">
                     <h3 className="font-semibold">{s.title}</h3>
                     {s.description && <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{s.description}</p>}

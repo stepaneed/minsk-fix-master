@@ -12,7 +12,7 @@ export function BrandsMarquee({ applianceSlug }: { applianceSlug?: string } = {}
     queryFn: async () => {
       const { data } = await supabase
         .from("brands")
-        .select("id,slug,title,logo_url,logo_scale,logo_fit")
+        .select("id,slug,title,logo_url,logo_scale,logo_fit,edit_params,alt")
         .eq("is_active", true)
         .order("sort_order");
       return data ?? [];
@@ -56,8 +56,9 @@ export function BrandsMarquee({ applianceSlug }: { applianceSlug?: string } = {}
             style={{ ["--marquee-duration" as never]: DURATIONS[ri] }}
           >
             {[...row, ...row].map((b, i) => {
-              const scale = (b as any).logo_scale ?? 1;
-              const fit = (b as any).logo_fit ?? "contain";
+              const hasEditorParams = Boolean((b as any).edit_params);
+              const scale = hasEditorParams ? 1 : ((b as any).logo_scale ?? 1);
+              const fit = hasEditorParams ? "contain" : ((b as any).logo_fit ?? "contain");
               const linkProps = applianceSlug
                 ? { to: "/appliance/$slug/$brand" as const, params: { slug: applianceSlug, brand: b.slug } }
                 : { to: "/brand/$slug" as const, params: { slug: b.slug } };
@@ -71,7 +72,7 @@ export function BrandsMarquee({ applianceSlug }: { applianceSlug?: string } = {}
                   {b.logo_url ? (
                     <img
                       src={b.logo_url}
-                      alt={b.title}
+                      alt={(b as any).alt || b.title}
                       loading="lazy"
                       style={{ transform: `scale(${scale})`, objectFit: fit as never }}
                       className="max-h-9 max-w-[110px]"

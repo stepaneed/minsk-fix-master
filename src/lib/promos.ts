@@ -7,6 +7,7 @@ import serebryanka from '@/assets/promos/promo-serebryanka.webp.asset.json';
 import visit from '@/assets/promos/promo-free-visit.png.asset.json';
 import warranty from '@/assets/promos/promo-warranty.png.asset.json';
 import all from '@/assets/promos/promo-all.png.asset.json';
+import { extractOverlayFromEditParams, type OverlayParams } from '@/lib/image-editor/types';
 
 export type Promo = {
   id: string;
@@ -18,6 +19,8 @@ export type Promo = {
   image: string | null;
   href: '/promotions' | null;
   showOnHome: boolean;
+  overlay?: OverlayParams | null;
+  alt?: string | null;
 };
 
 export const SEREBRYANKA_ID = '64508a1c-b803-4e2f-8fdc-d7e18b5ab05c';
@@ -40,6 +43,8 @@ export type PromoRecord = {
   id: string; title: string; benefit: string | null; description: string | null;
   conditions: string | null; image_url: string | null; is_active: boolean;
   is_featured: boolean; sort_order: number;
+  edit_params?: unknown;
+  alt?: string | null;
 };
 
 export function mergePromos(discounts: PromoRecord[], promotions: PromoRecord[]): Promo[] {
@@ -49,6 +54,8 @@ export function mergePromos(discounts: PromoRecord[], promotions: PromoRecord[])
     return { id: row.id, kind: row.kind, value: row.benefit ?? original?.value ?? '', title: row.title,
       description: row.description ?? original?.description ?? '', note: row.conditions ?? original?.note ?? '',
       image: row.image_url, href: original?.href ?? null, showOnHome: row.is_featured,
+      overlay: extractOverlayFromEditParams(row.edit_params),
+      alt: row.alt ?? null,
       order: row.sort_order, defaultOrder: original ? promos.indexOf(original) : promos.length };
   }).sort((a, b) => a.order - b.order || a.defaultOrder - b.defaultOrder);
 }

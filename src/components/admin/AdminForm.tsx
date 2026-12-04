@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ImageUpload } from "./ImageUpload";
+import { ImageEditor } from "./ImageEditor";
+import type { ImagePresetId } from "@/lib/image-editor/types";
 
 export type Field = {
   name: string;
@@ -26,6 +27,7 @@ export type Field = {
   min?: number;
   max?: number;
   step?: number;
+  imagePreset?: ImagePresetId;
 };
 
 export function AdminForm({
@@ -71,6 +73,12 @@ export function AdminForm({
         if (v === "") v = null;
         if ((f.type === "number" || f.type === "scale") && v !== null && v !== undefined) v = Number(v);
         out[f.name] = v;
+        if (f.type === "image") {
+          const prefix = f.name === "icon_url" ? "icon_" : "";
+          for (const key of [`${prefix}original_url`, `${prefix}edit_params`, `${prefix}alt`]) {
+            if (values[key] !== undefined) out[key] = values[key];
+          }
+        }
       }
       await onSubmit(out);
     } finally {
@@ -127,7 +135,18 @@ export function AdminForm({
                 <Switch checked={!!v} onCheckedChange={(c) => set(f.name, c)} />
               </div>
             )}
-            {f.type === "image" && <ImageUpload value={v} onChange={(url) => set(f.name, url)} />}
+            {f.type === "image" && <ImageEditor
+              value={v}
+              originalUrl={values[f.name === "icon_url" ? "icon_original_url" : "original_url"]}
+              editParams={values[f.name === "icon_url" ? "icon_edit_params" : "edit_params"]}
+              alt={values[f.name === "icon_url" ? "icon_alt" : "alt"]}
+              preset={f.imagePreset ?? (f.name === "icon_url" ? "service_icon" : f.name === "logo_url" ? "brand_logo" : f.name === "cover_url" ? "service_cover" : "article_cover")}
+              formValues={values}
+              onChange={image => {
+                const prefix = f.name === "icon_url" ? "icon_" : "";
+                setValues(p => ({ ...p, [f.name]: image.url, [`${prefix}original_url`]: image.original_url, [`${prefix}edit_params`]: image.edit_params, [`${prefix}alt`]: image.alt }));
+              }}
+            />}
             {f.type === "scale" && (() => {
               const min = f.min ?? 0.5;
               const max = f.max ?? 2;

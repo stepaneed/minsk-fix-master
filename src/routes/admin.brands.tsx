@@ -14,12 +14,7 @@ export const Route = createFileRoute("/admin/brands")({
         fields: [
           { name: "title", label: "Название", type: "text", required: true },
           { name: "slug", label: "Slug", type: "slug", required: true },
-          { name: "logo_url", label: "Логотип", type: "image" },
-          { name: "logo_fit", label: "Кадрирование", type: "select", options: [
-            { value: "contain", label: "Вписать (по умолчанию)" },
-            { value: "cover", label: "Авто-кадрирование (заполнить)" },
-          ] },
-          { name: "logo_scale", label: "Масштаб логотипа", type: "scale", previewField: "logo_url" },
+          { name: "logo_url", label: "Логотип", type: "image", imagePreset: "brand_logo" },
           { name: "sort_order", label: "Порядок", type: "number" },
           { name: "is_active", label: "Активно", type: "boolean" },
         ],
@@ -34,7 +29,7 @@ export const Route = createFileRoute("/admin/brands")({
                   <img
                     src={r.logo_url}
                     alt=""
-                    style={{ transform: `scale(${r.logo_scale ?? 1})` }}
+                    style={{ transform: `scale(${r.edit_params ? 1 : r.logo_scale ?? 1})` }}
                     className="max-h-10 max-w-full object-contain"
                   />
                 </div>

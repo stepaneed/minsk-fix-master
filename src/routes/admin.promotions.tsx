@@ -16,7 +16,7 @@ export const Route = createFileRoute("/admin/promotions")({
           { name: "benefit", label: "Выгода", type: "text" },
           { name: "conditions", label: "Условия", type: "textarea" },
           { name: "expires_at", label: "Действует до", type: "datetime" },
-          { name: "image_url", label: "Фоновое изображение", type: "image" },
+          { name: "image_url", label: "Фоновое изображение", type: "image", imagePreset: "promo_cover" },
           { name: "sort_order", label: "Порядок", type: "number" },
           { name: "is_featured", label: "Избранное (показывать на главной)", type: "boolean" },
           { name: "is_active", label: "Активно", type: "boolean" },

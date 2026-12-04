@@ -25,6 +25,7 @@ import { AdminToggle } from "./AdminToggle";
 import { SortHandle } from "./SortHandle";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { removeStorageFiles } from "@/lib/image-editor/storage";
 
 export type CrudConfig = {
   title: string;
@@ -76,16 +77,19 @@ export function CrudPage({ config }: { config: CrudConfig }) {
       toast.success("Создано");
     }
     setOpen(false);
+    if (editing) await removeStorageFiles([editing.image_url, editing.cover_url, editing.icon_url, editing.logo_url, editing.original_url, editing.icon_original_url]);
     setEditing(null);
     refresh();
   };
 
   const handleDelete = async () => {
     if (!deleteId) return;
+    const deleted = (rows as any[]).find(row => row.id === deleteId);
     const { error } = await supabase.from(config.table as any).delete().eq("id", deleteId);
     if (error) toast.error(error.message);
     else {
       toast.success("Удалено");
+      if (deleted) await removeStorageFiles([deleted.image_url, deleted.cover_url, deleted.icon_url, deleted.logo_url, deleted.original_url, deleted.icon_original_url]);
       refresh();
     }
     setDeleteId(null);

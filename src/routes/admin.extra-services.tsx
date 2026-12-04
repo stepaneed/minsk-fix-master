@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ImageUpload } from "@/components/admin/ImageUpload";
+import { ImageEditor } from "@/components/admin/ImageEditor";
+import { removeStorageFiles } from "@/lib/image-editor/storage";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
@@ -68,10 +69,12 @@ function ServiceForm({ service, onSaved }: { service: any; onSaved: () => void }
       description: v.description,
       icon_url: v.icon_url,
       cover_url: v.cover_url,
+      original_url: v.original_url, edit_params: v.edit_params, alt: v.alt,
+      icon_original_url: v.icon_original_url, icon_edit_params: v.icon_edit_params, icon_alt: v.icon_alt,
       is_active: v.is_active,
       sort_order: Number(v.sort_order) || 0,
     }).eq("id", service.id);
-    if (error) toast.error(error.message); else { toast.success("Сохранено"); onSaved(); }
+    if (error) toast.error(error.message); else { toast.success("Сохранено"); await removeStorageFiles([service.icon_url, service.cover_url, service.original_url, service.icon_original_url]); onSaved(); }
   };
   return (
     <div className="space-y-4 rounded-xl border bg-card p-5">
@@ -81,8 +84,8 @@ function ServiceForm({ service, onSaved }: { service: any; onSaved: () => void }
       </div>
       <div><Label>Описание</Label><Textarea className="mt-1" rows={3} value={v.description ?? ""} onChange={(e) => setV({ ...v, description: e.target.value })} /></div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div><Label>Иконка</Label><ImageUpload value={v.icon_url} onChange={(u) => setV({ ...v, icon_url: u })} /></div>
-        <div><Label>Обложка</Label><ImageUpload value={v.cover_url} onChange={(u) => setV({ ...v, cover_url: u })} /></div>
+        <div><Label>Иконка</Label><ImageEditor value={v.icon_url} originalUrl={v.icon_original_url} editParams={v.icon_edit_params} alt={v.icon_alt} preset="service_icon" formValues={v} onChange={image => setV({ ...v, icon_url: image.url, icon_original_url: image.original_url, icon_edit_params: image.edit_params, icon_alt: image.alt })} /></div>
+        <div><Label>Обложка</Label><ImageEditor value={v.cover_url} originalUrl={v.original_url} editParams={v.edit_params} alt={v.alt} preset="service_cover" formValues={v} onChange={image => setV({ ...v, cover_url: image.url, original_url: image.original_url, edit_params: image.edit_params, alt: image.alt })} /></div>
       </div>
       <div className="flex items-center gap-2"><Switch checked={!!v.is_active} onCheckedChange={(c) => setV({ ...v, is_active: c })} /><Label>Активно</Label></div>
       <Button onClick={save}>Сохранить</Button>

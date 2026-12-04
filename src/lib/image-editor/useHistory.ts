@@ -21,7 +21,8 @@ export function useHistory<T>(initial: T) {
   const undo = useCallback(() => {
     setState((curr) => {
       if (curr.past.length === 0) return curr;
-      const previous = curr.past[curr.past.length - 1]!;
+      const previous = curr.past[curr.past.length - 1];
+      if (previous === undefined) return curr;
       return {
         past: curr.past.slice(0, -1),
         present: previous,
@@ -33,7 +34,8 @@ export function useHistory<T>(initial: T) {
   const redo = useCallback(() => {
     setState((curr) => {
       if (curr.future.length === 0) return curr;
-      const next = curr.future[0]!;
+      const next = curr.future[0];
+      if (next === undefined) return curr;
       return {
         past: [...curr.past, curr.present].slice(-MAX_STEPS),
         present: next,

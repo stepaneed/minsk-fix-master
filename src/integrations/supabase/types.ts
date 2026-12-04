@@ -313,30 +313,42 @@ export type Database = {
       }
       media: {
         Row: {
+          alt: string | null
           content_type: string
           created_at: string
           data: string
+          edit_params: Json | null
           filename: string
           id: string
+          image_url: string | null
+          original_url: string | null
           size: number
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          alt?: string | null
           content_type?: string
           created_at?: string
           data: string
+          edit_params?: Json | null
           filename: string
           id?: string
+          image_url?: string | null
+          original_url?: string | null
           size?: number
           updated_at?: string
         }
         Update: {
+          alt?: string | null
           content_type?: string
           created_at?: string
           data?: string
+          edit_params?: Json | null
           filename?: string
           id?: string
+          image_url?: string | null
+          original_url?: string | null
           size?: number
           updated_at?: string
         }
@@ -463,8 +475,11 @@ export type Database = {
       }
       product_images: {
         Row: {
+          alt: string | null
           created_at: string
+          edit_params: Json | null
           id: string
+          original_url: string | null
           product_id: string
           role: string
           sort_order: number
@@ -472,16 +487,22 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          alt?: string | null
           created_at?: string
+          edit_params?: Json | null
           id?: string
+          original_url?: string | null
           product_id: string
           role?: string
           sort_order?: number
           url: string
         }
         Update: {
+          alt?: string | null
           created_at?: string
+          edit_params?: Json | null
           id?: string
+          original_url?: string | null
           product_id?: string
           role?: string
           sort_order?: number
@@ -737,6 +758,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      image_editor_url_in_use: {
+        Args: { image_url_to_check: string }
         Returns: boolean
       }
     }

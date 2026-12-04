@@ -22,7 +22,7 @@ export async function uploadEditorOriginal(file: File, folder: string): Promise<
   const ext = safeExt(file.name, "bin");
   const path = `originals/${folder}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(path, file, {
-    contentType: file.type || undefined,
+    contentType: file.type || (ext === "svg" ? "image/svg+xml" : "image/png"),
     upsert: false,
   });
   if (error) throw new Error(`Ошибка загрузки оригинала: ${error.message}`);
@@ -42,9 +42,13 @@ export async function uploadEditorProcessed(blob: Blob, folder: string, ext: str
 }
 
 export async function removeStorageFiles(urls: Array<string | null | undefined>): Promise<void> {
-  const paths = Array.from(
-    new Set(urls.map(extractStoragePath).filter((p): p is string => Boolean(p))),
-  );
+  // Fail closed: never remove a file if checking its references fails.
+  const unique = Array.from(new Set(urls.filter((url): url is string => Boolean(url && extractStoragePath(url)))));
+  const candidates = await Promise.all(unique.map(async url => {
+    const { data, error } = await supabase.rpc("image_editor_url_in_use", { image_url_to_check: url });
+    return !error && data === false ? extractStoragePath(url) : null;
+  }));
+  const paths = candidates.filter((path): path is string => Boolean(path));
   if (paths.length === 0) return;
   const { error } = await supabase.storage.from(STORAGE_BUCKET).remove(paths);
   if (error) {

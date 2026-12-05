@@ -5,7 +5,7 @@
 - [ ] Receive missing ATLANT and diagnostics backgrounds (waiting on user).
 
 # Image editor
-- [ ] Shared mobile-first editor, crop, light, transparency, history and live previews.
-- [ ] Connect all image fields, preserve legacy settings and persist original/processed files and metadata.
-- [ ] Apply saved overlays without changing public layouts; safely clean unused files.
-- [ ] Verify admin save/reopen flow, mobile layout and image processing rules.
+- [x] Shared mobile-first editor, crop, light, transparency, history and live previews.
+- [x] Connect all image fields, preserve legacy settings and persist original/processed files and metadata.
+- [x] Apply saved overlays without changing public layouts; safely clean unused files.
+- [x] Verify admin save/reopen flow, mobile layout and image processing rules.

@@ -63,10 +63,8 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
   const [progress, setProgress] = useState<string | null>(null);
   const [tab, setTab] = useState("crop");
   const fileInput = useRef<HTMLInputElement>(null);
-  const baseline = useRef(JSON.stringify(history.value));
-  const current = useRef(history.value); current.current = history.value;
   const update = useCallback((fn: (p: ImageEditParams) => ImageEditParams) => history.set(v => ({ ...v, params: fn(v.params) })), [history.set]);
-  const dirty = file !== null || JSON.stringify(history.value) !== baseline.current;
+  const dirty = file !== null || history.isDirty;
   const close = () => { if (!busy && (!dirty || window.confirm("Есть несохранённые изменения. Закрыть без применения?"))) onClose(); };
   const replace = useCallback((next: File) => {
     const validation = validateImageFile(next);
@@ -188,7 +186,7 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
             const shifts: Record<string, [number, number]> = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
             const shift = shifts[e.key]; if (shift) { e.preventDefault(); update(p => ({ ...p, x: p.x + shift[0], y: p.y + shift[1] })); }
           }} tabIndex={0} aria-label="Кадр изображения — перемещение стрелками">
-            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit={params.fit === "contain" ? "contain" : "cover"} restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => update(p => ({ ...p, x: crop.x, y: crop.y }))} onZoomChange={zoom => update(p => ({ ...p, zoom }))} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
+            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit={params.fit === "contain" ? "contain" : "cover"} restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => history.set(v => v.params.x === crop.x && v.params.y === crop.y ? v : { ...v, params: { ...v.params, x: crop.x, y: crop.y } })} onZoomChange={zoom => history.set(v => v.params.zoom === zoom ? v : { ...v, params: { ...v.params, zoom } })} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
           </div>}
           <ImageEditorPreview preset={preset} previewUrl={preview} params={params} alt={alt} onAltChange={next => history.set(v => ({ ...v, alt: next }))} formValues={props.formValues} estimatedBytes={bytes} resolution={natural.width && !svg ? estimateOutputResolution(natural.width, natural.height, params, preset) : null} />
         </div>

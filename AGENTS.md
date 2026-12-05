@@ -1,2 +1,3 @@
 # Architecture
 - Promo presentation uses a single typed catalog and shared card/grid; existing database records remain authoritative for admin-editable content, images, activation, ordering and featured state so all three views stay synchronized.
+- Admin image fields share a single preset-driven `ImageEditor` that stores originals (`originals/`) and processed WebP/PNG/JPEG outputs in Storage alongside `original_url`, `edit_params`, and `alt` in the database; overlays render via CSS from `edit_params` without mutating the stored image, and unused Storage files are removed only after verifying no table references them.

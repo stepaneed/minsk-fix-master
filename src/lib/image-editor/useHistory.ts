@@ -12,6 +12,7 @@ export function useHistory<T>(initial: T) {
   const set = useCallback((next: T | ((prev: T) => T), record = true) => {
     setState((curr) => {
       const resolved = typeof next === "function" ? (next as (p: T) => T)(curr.present) : next;
+      if (resolved === curr.present) return curr;
       if (!record) return { ...curr, present: resolved };
       const past = [...curr.past, curr.present].slice(-MAX_STEPS);
       return { past, present: resolved, future: [] };

@@ -7,7 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 
 export type ComboData = {
   service: { id: string; slug: string; title: string; title_genitive?: string | null; description: string | null; cover_url?: string | null };
-  brand: { id: string; slug: string; title: string; logo_url: string | null; logo_scale?: number | null; logo_fit?: string | null };
+  brand: { id: string; slug: string; title: string; logo_url: string | null; logo_scale?: number | null; logo_fit?: string | null; edit_params?: unknown; alt?: string | null };
 };
 
 const breakdowns: Record<string, string[]> = {
@@ -24,7 +24,9 @@ function comboTitle(service: ComboData["service"], brand: ComboData["brand"]) {
 export function ComboPage({ service, brand }: ComboData) {
   const issues = breakdowns[service.slug] ?? ["Не включается", "Странный шум", "Не выполняет программу", "Электронные ошибки"];
   const title = comboTitle(service, brand);
-  const fit = brand.logo_fit ?? "contain";
+  const hasEditorParams = Boolean(brand.edit_params);
+  const fit = hasEditorParams ? "contain" : (brand.logo_fit ?? "contain");
+  const scale = hasEditorParams ? 1 : (brand.logo_scale ?? 1);
   const genitive = service.title_genitive || service.title.toLowerCase();
 
   return (
@@ -53,8 +55,8 @@ export function ComboPage({ service, brand }: ComboData) {
               <div className="mb-6 flex h-20 w-40 items-center justify-center overflow-hidden rounded-2xl border bg-card p-4">
                 <img
                   src={brand.logo_url}
-                  alt={brand.title}
-                  style={{ transform: `scale(${brand.logo_scale ?? 1})`, objectFit: fit as never }}
+                  alt={brand.alt || brand.title}
+                  style={{ transform: `scale(${scale})`, objectFit: fit as never }}
                   className="max-h-14 max-w-full"
                 />
               </div>

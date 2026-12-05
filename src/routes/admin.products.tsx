@@ -16,6 +16,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { PriceValue } from "@/components/ui/currency-icon";
+import { removeStorageFiles } from "@/lib/image-editor/storage";
 
 export const Route = createFileRoute("/admin/products")({
   head: () => ({ meta: [{ title: "Товары — Админка" }, { name: "robots", content: "noindex" }] }),
@@ -39,7 +40,7 @@ function ProductsAdmin() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["admin", "products"],
     queryFn: async () => {
-      const { data } = await supabase.from("products").select("*, extra_services(title,kind), product_images(id,url,role,sort_order)").order("sort_order");
+      const { data } = await supabase.from("products").select("*, extra_services(title,kind), product_images(id,url,role,sort_order,original_url,edit_params,alt)").order("sort_order");
       return data ?? [];
     },
   });
@@ -48,8 +49,15 @@ function ProductsAdmin() {
 
   const handleDelete = async () => {
     if (!deleteId) return;
+    const deleted = (products as any[]).find((p) => p.id === deleteId);
     const { error } = await supabase.from("products").delete().eq("id", deleteId);
-    if (error) toast.error(error.message); else { toast.success("Удалено"); refresh(); }
+    if (error) toast.error(error.message);
+    else {
+      const urls = (deleted?.product_images ?? []).flatMap((im: any) => [im.url, im.original_url]);
+      if (urls.length) await removeStorageFiles(urls);
+      toast.success("Удалено");
+      refresh();
+    }
     setDeleteId(null);
   };
 
@@ -152,7 +160,15 @@ function ProductForm({
     },
   );
   const [images, setImages] = useState<ProductImage[]>(
-    (initial?.product_images ?? []).map((i: any) => ({ id: i.id, url: i.url, role: i.role, sort_order: i.sort_order })),
+    (initial?.product_images ?? []).map((i: any) => ({
+      id: i.id,
+      url: i.url,
+      role: i.role,
+      sort_order: i.sort_order,
+      original_url: i.original_url ?? null,
+      edit_params: i.edit_params ?? null,
+      alt: i.alt ?? null,
+    })),
   );
   const [saving, setSaving] = useState(false);
 
@@ -192,10 +208,15 @@ function ProductForm({
           url: im.url,
           role: im.role,
           sort_order: im.sort_order,
+          original_url: im.original_url ?? null,
+          edit_params: (im.edit_params ?? null) as any,
+          alt: im.alt ?? null,
         }));
         const { error: ie } = await supabase.from("product_images").insert(rows);
         if (ie) throw ie;
       }
+      const prevUrls = (initial?.product_images ?? []).flatMap((im: any) => [im.url, im.original_url]);
+      if (prevUrls.length) await removeStorageFiles(prevUrls);
       toast.success("Сохранено");
       onSaved();
     } catch (e: any) {
@@ -228,7 +249,7 @@ function ProductForm({
       <div><Label>Описание</Label><Textarea className="mt-1" rows={3} value={v.description ?? ""} onChange={(e) => setV({ ...v, description: e.target.value })} /></div>
 
       <AttributesEditor value={v.attributes} onChange={(attrs) => setV({ ...v, attributes: attrs })} />
-      <ProductImagesEditor value={images} onChange={setImages} />
+      <ProductImagesEditor value={images} onChange={setImages} formValues={v} />
 
       <div className="flex justify-end gap-2 pt-2">
         <Button variant="outline" onClick={onCancel}>Отмена</Button>

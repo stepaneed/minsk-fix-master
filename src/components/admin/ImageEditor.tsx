@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { toast } from "sonner";
 import { ImageEditorPreview } from "./ImageEditorPreview";
 import { ImageEditorTabs } from "./ImageEditorTabs";
-import { IMAGE_PRESETS, normalizeEditParams, type ImageEditParams, type ImagePresetId } from "@/lib/image-editor/types";
+import { createDefaultEditParams, IMAGE_PRESETS, normalizeEditParams, type ImageEditParams, type ImagePresetId } from "@/lib/image-editor/types";
 import { validateImageFile, isSvgFile, isSvgUrl, loadHtmlImage, renderProcessedImage, estimateOutputResolution } from "@/lib/image-editor/processor";
 import { uploadEditorOriginal, uploadEditorProcessed, removeStorageFiles } from "@/lib/image-editor/storage";
 import { useHistory } from "@/lib/image-editor/useHistory";
@@ -48,7 +48,8 @@ export function ImageEditor(props: Props) {
 function EditorModal({ picked, onClose, ...props }: Props & { picked: File | null; onClose: () => void }) {
   const preset = IMAGE_PRESETS[props.preset ?? "article_cover"];
   const initialParams = useRef(normalizeEditParams(picked ? null : props.editParams, preset, props.formValues));
-  const history = useHistory({ params: initialParams.current, alt: props.alt ?? "" });
+  const initialValue = useRef({ params: initialParams.current, alt: props.alt ?? "" });
+  const history = useHistory(initialValue.current);
   const { params, alt } = history.value;
   const [file, setFile] = useState(picked);
   const [source, setSource] = useState("");
@@ -186,9 +187,9 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
             const shifts: Record<string, [number, number]> = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
             const shift = shifts[e.key]; if (shift) { e.preventDefault(); update(p => ({ ...p, x: p.x + shift[0], y: p.y + shift[1] })); }
           }} tabIndex={0} aria-label="Кадр изображения — перемещение стрелками">
-            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit={params.fit === "contain" ? "contain" : "cover"} restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => history.set(v => v.params.x === crop.x && v.params.y === crop.y ? v : { ...v, params: { ...v.params, x: crop.x, y: crop.y } })} onZoomChange={zoom => history.set(v => v.params.zoom === zoom ? v : { ...v, params: { ...v.params, zoom } })} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
+            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit="contain" restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => history.set(v => v.params.x === crop.x && v.params.y === crop.y ? v : { ...v, params: { ...v.params, x: crop.x, y: crop.y } })} onZoomChange={zoom => history.set(v => v.params.zoom === zoom ? v : { ...v, params: { ...v.params, zoom } })} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
           </div>}
-          <ImageEditorPreview preset={preset} previewUrl={preview} params={params} alt={alt} onAltChange={next => history.set(v => ({ ...v, alt: next }))} formValues={props.formValues} estimatedBytes={bytes} resolution={natural.width && !svg ? estimateOutputResolution(natural.width, natural.height, params, preset) : null} />
+          <ImageEditorPreview preset={preset} previewUrl={preview} params={params} alt={alt} onAltChange={next => history.set(v => ({ ...v, alt: next }))} formValues={props.formValues} estimatedBytes={bytes} resolution={natural.width && !svg ? estimateOutputResolution(natural.width, natural.height, params, preset) : null} beforePreviewUrl={props.value ?? null} beforeParams={initialParams.current} beforeAlt={props.alt ?? ""} />
         </div>
         <aside className="space-y-3 border-t p-3 sm:p-6 lg:border-l lg:border-t-0">
           {error && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{error}</p>}

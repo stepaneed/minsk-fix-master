@@ -24,6 +24,9 @@ type Props = {
   formValues?: Record<string, any>;
   resolution: ResolutionInfo | null;
   estimatedBytes: number | null;
+  beforePreviewUrl?: string | null;
+  beforeParams?: ImageEditParams;
+  beforeAlt?: string;
 };
 
 export function ImageEditorPreview({
@@ -35,6 +38,9 @@ export function ImageEditorPreview({
   formValues = {},
   resolution,
   estimatedBytes,
+  beforePreviewUrl = null,
+  beforeParams = params,
+  beforeAlt = alt,
 }: Props) {
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
 
@@ -43,6 +49,101 @@ export function ImageEditorPreview({
   const benefit = String(formValues.benefit || "").trim() || "-15%";
   const conditions = String(formValues.conditions || "").trim() || "Условия предложения";
   const kb = estimatedBytes !== null ? Math.max(1, Math.round(estimatedBytes / 1024)) : null;
+
+  const renderPreview = (mode: "before" | "after") => {
+    const cardUrl = mode === "before" ? beforePreviewUrl : previewUrl;
+    const cardParams = mode === "before" ? beforeParams : params;
+    const cardAlt = mode === "before" ? beforeAlt : alt;
+
+    return (
+      <div className="min-w-0 space-y-2" aria-label={mode === "before" ? "Текущий сохранённый вид" : "Вид после применения настроек"}>
+        <span className="block text-center text-xs font-medium text-muted-foreground">
+          {mode === "before" ? "Сейчас" : "После применения"}
+        </span>
+
+        {preset.previewKind === "promo" && (
+          <div className="pointer-events-none">
+            <PromoCard
+              eager
+              promo={{
+                id: `preview-${mode}`,
+                kind: formValues.benefit ? "discount" : "promo",
+                value: benefit,
+                title,
+                description: description || "Описание акции или скидки на сайте",
+                note: conditions,
+                image: cardUrl,
+                href: null,
+                showOnHome: true,
+                overlay: cardParams.overlay.opacity > 0 ? cardParams.overlay : null,
+                alt: cardAlt || null,
+              }}
+            />
+          </div>
+        )}
+
+        {(preset.previewKind === "service_cover" || preset.previewKind === "article") && (
+          <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+            <CardCover
+              src={cardUrl}
+              alt={cardAlt || title}
+              toClass="to-card"
+              overlayParams={cardParams.overlay.opacity > 0 ? cardParams.overlay : null}
+            />
+            <div className="relative z-10 -mt-6 flex flex-col p-5">
+              <h3 className="font-semibold">{title}</h3>
+              {description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{description}</p>}
+            </div>
+          </div>
+        )}
+
+        {preset.previewKind === "service_icon" && (
+          <div className="space-y-3">
+            <div className="checkerboard-bg mx-auto flex h-24 w-24 items-center justify-center rounded-xl border p-3 sm:h-32 sm:w-32">
+              {cardUrl ? (
+                <img src={cardUrl} alt={cardAlt || title} className="max-h-full max-w-full object-contain" />
+              ) : (
+                <span className="text-center text-xs text-muted-foreground">Нет иконки</span>
+              )}
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3">
+              {cardUrl ? (
+                <img src={cardUrl} alt={cardAlt || title} className="h-8 w-8 shrink-0 object-contain" />
+              ) : (
+                <div className="h-8 w-8 shrink-0 rounded bg-muted" />
+              )}
+              <span className="min-w-0 truncate text-sm font-medium">{title}</span>
+            </div>
+          </div>
+        )}
+
+        {preset.previewKind === "brand" && (
+          <div className="grid grid-cols-1 gap-3">
+            <div className="space-y-1.5">
+              <span className="block text-xs text-muted-foreground">Светлый фон</span>
+              <div className="flex h-20 items-center justify-center overflow-hidden rounded-xl border bg-card px-4">
+                {cardUrl ? (
+                  <img src={cardUrl} alt={cardAlt || title} className="max-h-10 max-w-[120px] object-contain" />
+                ) : (
+                  <span className="text-sm font-semibold text-foreground">{title}</span>
+                )}
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <span className="block text-xs text-muted-foreground">Тёмный фон</span>
+              <div className="flex h-20 items-center justify-center overflow-hidden rounded-xl border bg-foreground px-4">
+                {cardUrl ? (
+                  <img src={cardUrl} alt={cardAlt || title} className="max-h-10 max-w-[120px] object-contain" />
+                ) : (
+                  <span className="text-sm font-semibold text-background">{title}</span>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -92,87 +193,9 @@ export function ImageEditorPreview({
       )}
 
       <div className="flex justify-center rounded-xl border bg-muted/30 p-3 sm:p-4">
-        <div className={viewport === "mobile" ? "w-full max-w-[320px]" : "w-full max-w-[420px]"}>
-          {preset.previewKind === "promo" && (
-            <div className="pointer-events-none">
-              <PromoCard
-                eager
-                promo={{
-                  id: "preview",
-                  kind: formValues.benefit ? "discount" : "promo",
-                  value: benefit,
-                  title,
-                  description: description || "Описание акции или скидки на сайте",
-                  note: conditions,
-                  image: previewUrl,
-                  href: null,
-                  showOnHome: true,
-                  overlay: params.overlay.opacity > 0 ? params.overlay : null,
-                  alt: alt || null,
-                }}
-              />
-            </div>
-          )}
-
-          {(preset.previewKind === "service_cover" || preset.previewKind === "article") && (
-            <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-              <CardCover
-                src={previewUrl}
-                alt={alt || title}
-                toClass="to-card"
-                overlayParams={params.overlay.opacity > 0 ? params.overlay : null}
-              />
-              <div className="relative z-10 -mt-6 flex flex-col p-5">
-                <h3 className="font-semibold">{title}</h3>
-                {description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{description}</p>}
-              </div>
-            </div>
-          )}
-
-          {preset.previewKind === "service_icon" && (
-            <div className="space-y-3">
-              <div className="checkerboard-bg mx-auto flex h-32 w-32 items-center justify-center rounded-xl border p-3">
-                {previewUrl ? (
-                  <img src={previewUrl} alt={alt || title} className="max-h-full max-w-full object-contain" />
-                ) : (
-                  <span className="text-xs text-muted-foreground">Нет иконки</span>
-                )}
-              </div>
-              <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3">
-                {previewUrl ? (
-                  <img src={previewUrl} alt={alt || title} className="h-8 w-8 shrink-0 object-contain" />
-                ) : (
-                  <div className="h-8 w-8 shrink-0 rounded bg-muted" />
-                )}
-                <span className="text-sm font-medium">{title}</span>
-              </div>
-            </div>
-          )}
-
-          {preset.previewKind === "brand" && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <span className="block text-xs text-muted-foreground">Светлый фон</span>
-                <div className="flex h-20 items-center justify-center overflow-hidden rounded-xl border bg-card px-4">
-                  {previewUrl ? (
-                    <img src={previewUrl} alt={alt || title} className="max-h-10 max-w-[120px] object-contain" />
-                  ) : (
-                    <span className="text-sm font-semibold text-foreground">{title}</span>
-                  )}
-                </div>
-              </div>
-              <div className="space-y-1.5">
-                <span className="block text-xs text-muted-foreground">Тёмный фон</span>
-                <div className="flex h-20 items-center justify-center overflow-hidden rounded-xl border bg-foreground px-4">
-                  {previewUrl ? (
-                    <img src={previewUrl} alt={alt || title} className="max-h-10 max-w-[120px] object-contain" />
-                  ) : (
-                    <span className="text-sm font-semibold text-background">{title}</span>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
+        <div className={`grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-3 ${viewport === "mobile" ? "max-w-[640px]" : "max-w-[860px]"}`}>
+          {renderPreview("before")}
+          {renderPreview("after")}
         </div>
       </div>
 

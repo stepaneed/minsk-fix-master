@@ -21,7 +21,8 @@ type Props = {
   bgRemoving: boolean;
   bgProgress: string | null;
   onPickFile: () => void;
-  onRequestReset: () => void;
+  onResetLast: () => void;
+  onResetDefault: () => void;
   estimatedBytes: number | null;
   activeTab: string;
   onTabChange: (t: string) => void;
@@ -36,7 +37,8 @@ export function ImageEditorTabs({
   bgRemoving,
   bgProgress,
   onPickFile,
-  onRequestReset,
+  onResetLast,
+  onResetDefault,
   estimatedBytes,
   activeTab,
   onTabChange,
@@ -128,6 +130,7 @@ export function ImageEditorTabs({
                 />
                 <span className="text-xs text-muted-foreground">%</span>
               </div>
+              <p className="text-xs text-muted-foreground">При 100% весь исходник виден в рабочей области.</p>
             </div>
 
             <div className="space-y-2">
@@ -403,9 +406,18 @@ export function ImageEditorTabs({
           {kb !== null && <div>Ориентировочный размер файла: ~{kb} КБ</div>}
         </div>
 
-        <Button type="button" variant="destructive" className="w-full" onClick={onRequestReset}>
-          Сбросить всё
-        </Button>
+        <div className="space-y-2 rounded-lg border p-3">
+          <Label>Сброс настроек</Label>
+          <Button type="button" variant="outline" className="w-full" onClick={onResetLast}>
+            К последним настройкам
+          </Button>
+          <Button type="button" variant="outline" className="w-full" onClick={onResetDefault}>
+            К стандартному виду
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            Последние настройки — вид на момент открытия редактора. Стандартный вид убирает кадрирование и коррекции, но сохраняет изображение и alt-текст.
+          </p>
+        </div>
       </TabsContent>
     </Tabs>
   );

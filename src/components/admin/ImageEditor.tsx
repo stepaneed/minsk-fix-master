@@ -170,6 +170,17 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
     } finally { setBusy(false); }
   };
 
+  const resetLast = () => {
+    if (!window.confirm("Вернуть настройки, которые были при открытии редактора?")) return;
+    setFile(picked);
+    setBackground("");
+    setError("");
+    history.reset(initialValue.current);
+  };
+  const resetDefault = () => {
+    history.set(v => ({ ...v, params: createDefaultEditParams(preset) }));
+  };
+
   return <Dialog open onOpenChange={v => { if (!v) close(); }}>
     <DialogContent aria-describedby="image-editor-description" className="inset-0 flex h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none p-0 sm:rounded-none [&>button]:hidden" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) replace(f); }}>
       <header className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-3 sm:px-6">
@@ -193,7 +204,7 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
         </div>
         <aside className="space-y-3 border-t p-3 sm:p-6 lg:border-l lg:border-t-0">
           {error && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm text-destructive">{error}</p>}
-          <ImageEditorTabs preset={preset} params={params} isSvg={svg} onChange={update} onRemoveBackground={() => void removeBackground()} bgRemoving={bgBusy} bgProgress={progress} onPickFile={() => fileInput.current?.click()} onRequestReset={() => { if (window.confirm("Сбросить все изменения к исходному состоянию?")) { setFile(picked); history.set({ params: initialParams.current, alt: props.alt ?? "" }); } }} estimatedBytes={bytes} activeTab={tab} onTabChange={setTab} />
+          <ImageEditorTabs preset={preset} params={params} isSvg={svg} onChange={update} onRemoveBackground={() => void removeBackground()} bgRemoving={bgBusy} bgProgress={progress} onPickFile={() => fileInput.current?.click()} onResetLast={resetLast} onResetDefault={resetDefault} estimatedBytes={bytes} activeTab={tab} onTabChange={setTab} />
         </aside>
       </div>
       <footer className="flex shrink-0 items-center justify-end gap-2 border-t bg-background p-3 pb-[max(12px,env(safe-area-inset-bottom))]">

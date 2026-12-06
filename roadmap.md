@@ -9,6 +9,6 @@
 - [x] Connect all image fields, preserve legacy settings and persist original/processed files and metadata.
 - [x] Apply saved overlays without changing public layouts; safely clean unused files.
 - [x] Verify admin save/reopen flow, mobile layout and image processing rules.
-- [ ] Fit the whole source into the crop workspace at 100% zoom.
-- [ ] Add side-by-side saved/current previews and separate last-settings/default resets.
-- [ ] Verify cropping, both reset actions and preview comparison in the browser.
+- [x] Fit the whole source into the crop workspace at 100% zoom.
+- [x] Add side-by-side saved/current previews and separate last-settings/default resets.
+- [x] Verify cropping, both reset actions and preview comparison in the browser.

@@ -47,7 +47,10 @@ export function ImageEditor(props: Props) {
 
 function EditorModal({ picked, onClose, ...props }: Props & { picked: File | null; onClose: () => void }) {
   const preset = IMAGE_PRESETS[props.preset ?? "article_cover"];
-  const initialParams = useRef(normalizeEditParams(picked ? null : props.editParams, preset, props.formValues));
+  const initialParams = useRef((() => {
+    const initial = normalizeEditParams(picked ? null : props.editParams, preset, props.formValues);
+    return initial.zoom === 1 ? { ...initial, x: 0, y: 0 } : initial;
+  })());
   const initialValue = useRef({ params: initialParams.current, alt: props.alt ?? "" });
   const history = useHistory(initialValue.current);
   const { params, alt } = history.value;
@@ -64,7 +67,10 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
   const [progress, setProgress] = useState<string | null>(null);
   const [tab, setTab] = useState("crop");
   const fileInput = useRef<HTMLInputElement>(null);
-  const update = useCallback((fn: (p: ImageEditParams) => ImageEditParams) => history.set(v => ({ ...v, params: fn(v.params) })), [history.set]);
+  const update = useCallback((fn: (p: ImageEditParams) => ImageEditParams) => history.set(v => {
+    const next = fn(v.params);
+    return { ...v, params: next.zoom === 1 && v.params.zoom !== 1 ? { ...next, x: 0, y: 0 } : next };
+  }), [history.set]);
   const dirty = file !== null || history.isDirty;
   const close = () => { if (!busy && (!dirty || window.confirm("Есть несохранённые изменения. Закрыть без применения?"))) onClose(); };
   const replace = useCallback((next: File) => {
@@ -198,7 +204,7 @@ function EditorModal({ picked, onClose, ...props }: Props & { picked: File | nul
             const shifts: Record<string, [number, number]> = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
             const shift = shifts[e.key]; if (shift) { e.preventDefault(); update(p => ({ ...p, x: p.x + shift[0], y: p.y + shift[1] })); }
           }} tabIndex={0} aria-label="Кадр изображения — перемещение стрелками">
-            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit="contain" restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => history.set(v => v.params.x === crop.x && v.params.y === crop.y ? v : { ...v, params: { ...v.params, x: crop.x, y: crop.y } })} onZoomChange={zoom => history.set(v => v.params.zoom === zoom ? v : { ...v, params: { ...v.params, zoom } })} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
+            <Cropper image={renderSource} crop={{ x: params.x, y: params.y }} zoom={params.zoom} minZoom={preset.showLogoControls ? 0.5 : 1} maxZoom={3} rotation={params.rotation} aspect={params.aspect ?? natural.width / Math.max(1, natural.height)} objectFit="contain" restrictPosition={!preset.transparency} transform={`translate(${params.x}px, ${params.y}px) rotate(${params.rotation}deg) scale(${params.zoom}) scaleX(${params.flip ? -1 : 1})`} onCropChange={crop => history.set(v => v.params.x === crop.x && v.params.y === crop.y ? v : { ...v, params: { ...v.params, x: crop.x, y: crop.y } })} onZoomChange={zoom => history.set(v => v.params.zoom === zoom ? v : { ...v, params: { ...v.params, zoom, ...(zoom === 1 ? { x: 0, y: 0 } : {}) } })} onCropComplete={(_area, pixels) => history.set(v => JSON.stringify(v.params.crop) === JSON.stringify(pixels) ? v : { ...v, params: { ...v.params, crop: pixels } }, false)} />
           </div>}
           <ImageEditorPreview preset={preset} previewUrl={preview} params={params} alt={alt} onAltChange={next => history.set(v => ({ ...v, alt: next }))} formValues={props.formValues} estimatedBytes={bytes} resolution={natural.width && !svg ? estimateOutputResolution(natural.width, natural.height, params, preset) : null} beforePreviewUrl={props.value ?? null} beforeParams={initialParams.current} beforeAlt={props.alt ?? ""} />
         </div>
